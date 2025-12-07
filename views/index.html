@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise Tracker</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>🏋️ Exercise Tracker</h1>
+
+        <!-- FORMULARIO: Crear Usuario -->
+        <div class="form-box">
+            <h2>Crear Nuevo Usuario</h2>
+            <form action="/api/users" method="POST">
+                <input type="text" name="username" placeholder="Nombre de usuario" required>
+                <button type="submit">Crear Usuario</button>
+            </form>
+        </div>
+
+        <!-- FORMULARIO: Agregar Ejercicio -->
+        <div class="form-box">
+            <h2>Agregar Ejercicio</h2>
+            <form id="exercise-form">
+                <input type="text" name="userId" placeholder="ID del usuario *" required>
+                <input type="text" name="description" placeholder="Descripción (ej: correr) *" required>
+                <input type="number" name="duration" placeholder="Duración en minutos *" required>
+                <input type="date" name="date" placeholder="Fecha (opcional)">
+                <button type="submit">Agregar Ejercicio</button>
+            </form>
+        </div>
+
+        <!-- ENLACES -->
+        <div class="links">
+            <h2>Enlaces Útiles</h2>
+            <p><a href="/api/users">📋 Ver todos los usuarios</a></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('exercise-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const userId = formData.get('userId');
+            this.action = '/api/users/' + userId + '/exercises';
+            this.method = 'POST';
+            this.submit();
+        });
+    </script>
+</body>
+
+</html>
